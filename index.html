@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Calorie Calculator: scan your meal, find your daily calorie target and see your surplus or deficit.">
+<meta name="theme-color" content="#3a2233">
+<meta property="og:title" content="Calorie Calculator"><meta property="og:description" content="Scan your meal. Know your numbers. Fuel your strength."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233a2233'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23e8a5b0' font-family='Georgia' font-weight='700'%3EC%3C/text%3E%3C/svg%3E">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<title>Calorie Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =============== LOGIN VIEW =============== -->
+<main id="loginView">
+  <div class="brand">CALORIE CALCULATOR</div>
+  <section class="half m">
+    <div class="big-m">Power<br>with poise</div>
+    <p>Discipline, strength and the numbers behind every meal.</p>
+  </section>
+  <section class="half f">
+    <div class="big-f">Grace<br>with grit</div>
+    <p>Elegance, confidence and a plate you fully understand.</p>
+  </section>
+
+  <div class="login-card" role="dialog" aria-labelledby="lt">
+    <h2 id="lt">Sign in</h2>
+    <small>Scan your meal. Know your numbers.</small>
+    <button class="sso" id="googleBtn">
+      <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+      Continue with Google
+    </button>
+    <button class="sso fb" id="fbBtn">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>
+      Continue with Facebook
+    </button>
+    <button class="guest" id="guestBtn">Continue as guest</button>
+    <p class="note">Demo mode: sign-in is simulated. See the SETUP comments in the code to connect real Google and Facebook login.</p>
+  </div>
+</main>
+
+<!-- =============== APP VIEW =============== -->
+<div id="appView" class="hidden">
+  <header class="top">
+    <div class="logo">CALORIE CALCULATOR</div>
+    <nav class="nav" aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#how">How it works</a><a href="#calculator">Calculator</a><a href="#scan">Scan</a><a href="#features">Features</a><a href="#plans">Plans</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+    <div class="who"><div class="avatar" id="avatar">G</div><span id="uname">Guest</span><button class="link" id="outBtn">Sign out</button></div>
+  </header>
+
+  <section class="hero" id="home">
+    <div>
+      <h1>Eat with intention.<br><em>Live with strength.</em></h1>
+      <p>A calm, precise calorie calculator for women and men who train, work and lead. Snap your meal, see the numbers, and know exactly where you stand against your goal.</p>
+      <div class="btns"><a href="#scan" style="text-decoration:none"><button class="btn">Scan a meal</button></a><a href="#calculator" style="text-decoration:none"><button class="btn alt">Find my target</button></a></div>
+    </div>
+    <div class="panel"><div><b>27+</b>everyday foods with full macros</div><div><b>2 min</b>from photo to calorie count</div><div><b>Deficit or surplus</b>shown clearly, every day</div></div>
+  </section>
+
+  <section class="block cols" id="about" style="margin-top:0">
+    <div><h2 class="sec">About us</h2><p class="sub">Strength is quiet, consistent and informed.</p></div>
+    <div>
+      <p>Calorie Calculator began with one belief: nutrition should feel empowering, never punishing. We built a tool that respects your time, your body and your ambition.</p>
+      <p>Whether you are cutting, building or simply maintaining, you get a clear daily target, a fast way to log meals by photo, and an honest picture of your calorie balance.</p>
+      <p>Masculine discipline and feminine grace are not opposites. They are two kinds of strength, and the best routines use both.</p>
+    </div>
+  </section>
+
+  <section class="block" id="how" style="margin-top:0">
+    <h2 class="sec">How it works</h2><p class="sub">Four steps, once a day.</p>
+    <div class="cards">
+      <div class="card"><div class="n">1</div><h3>Enter your details</h3><p>Add your height, weight, age and activity. We calculate your maintenance calories.</p></div>
+      <div class="card"><div class="n">2</div><h3>Snap your meal</h3><p>Use your camera or upload a photo of what is on your plate.</p></div>
+      <div class="card"><div class="n">3</div><h3>Confirm and log</h3><p>Check the food, set the portion in grams and add it to today’s log.</p></div>
+      <div class="card"><div class="n">4</div><h3>Watch your balance</h3><p>See instantly whether you are in a calorie surplus or deficit.</p></div>
+    </div>
+  </section>
+
+  <h2 class="sec" id="calculator">Your daily target</h2>
+  <p class="sub">Know what your body needs before you decide what to eat.</p>
+  <div class="grid">
+    <section class="panel">
+      <div class="row">
+        <div><label for="sex">Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+        <div><label for="age">Age (years)</label><input id="age" type="number" min="12" max="100" value="25"></div>
+      </div>
+      <div class="row">
+        <div><label for="height">Height (cm)</label><input id="height" type="number" min="100" max="250" value="175"></div>
+        <div><label for="weight">Weight (kg)</label><input id="weight" type="number" min="30" max="250" value="72"></div>
+      </div>
+      <div class="row">
+        <div><label for="activity">Activity level</label>
+          <select id="activity">
+            <option value="1.2">Desk job, little exercise</option>
+            <option value="1.375" selected>Light exercise 1–3 days</option>
+            <option value="1.55">Training 3–5 days</option>
+            <option value="1.725">Hard training 6–7 days</option>
+            <option value="1.9">Athlete or physical job</option>
+          </select></div>
+        <div><label for="goal">Goal</label>
+          <select id="goal"><option value="lose">Lose fat (deficit)</option><option value="maintain">Maintain</option><option value="gain">Build muscle (surplus)</option></select></div>
+      </div>
+      <button class="btn" id="calcBtn">Calculate my target</button>
+    </section>
+    <section class="panel f">
+      <div class="stats">
+        <div class="stat"><b id="sBmr">–</b><span>BMR kcal</span></div>
+        <div class="stat"><b id="sTdee">–</b><span>Maintenance kcal</span></div>
+        <div class="stat"><b id="sBmi">–</b><span>BMI</span></div>
+      </div>
+      <div class="stat" style="margin-top:22px"><b id="sTarget" style="font-size:3.6rem;color:var(--rose-d)">–</b><span>Daily calorie target for your goal</span></div>
+      <div class="verdict" id="verdict">Enter your details and press calculate. You will see whether you need a calorie surplus or a deficit.</div>
+    </section>
+  </div>
+
+  <h2 class="sec" id="scan">Scan your meal</h2>
+  <p class="sub">Take a photo, confirm the food, and log the calories.</p>
+  <div class="grid">
+    <section class="panel">
+      <div class="stage" id="stage"><div class="empty">No photo yet.<br>Open the camera or upload one.</div></div>
+      <div class="btns">
+        <button class="btn" id="camBtn">Open camera</button>
+        <button class="btn" id="snapBtn" disabled>Take photo</button>
+        <button class="btn alt" id="upBtn">Upload photo</button>
+        <input type="file" id="file" accept="image/*" capture="environment" class="hidden">
+      </div>
+      <div class="msg" id="camMsg"></div>
+      <canvas id="canvas" class="hidden"></canvas>
+    </section>
+    <section class="panel f">
+      <label for="food">Detected food (change if wrong)</label>
+      <select id="food"></select>
+      <div class="row" style="margin-top:14px">
+        <div><label for="grams">Portion (grams)</label><input id="grams" type="number" min="10" max="2000" value="150"></div>
+        <div><label>Estimated calories</label><div class="est" id="est">0</div></div>
+      </div>
+      <div class="macros"><span>Protein <b id="mp">0</b> g</span><span>Carbs <b id="mc">0</b> g</span><span>Fat <b id="mf">0</b> g</span></div>
+      <div class="msg" id="aiMsg"></div>
+      <button class="btn" id="addBtn">Add to today’s log</button>
+    </section>
+  </div>
+
+  <h2 class="sec" id="today">Today’s balance</h2>
+  <p class="sub">Eaten against your target.</p>
+  <section class="panel" style="margin-bottom:20px">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span><b id="eaten" style="font-family:var(--display);font-size:2.2rem;font-weight:600">0</b> kcal eaten</span><span id="remain" style="color:var(--mute)"></span></div>
+    <div class="meter"><i id="bar"></i></div>
+    <div class="verdict" id="balance">Add a meal to see your surplus or deficit.</div>
+    <ul class="log" id="log"></ul>
+  </section>
+
+  <section class="block" id="features">
+    <h2 class="sec">Everything you need</h2><p class="sub">Simple tools, thoughtfully made.</p>
+    <div class="cards">
+      <div class="card"><h3>Photo logging</h3><p>Open your camera or upload a picture, then confirm the food in one tap.</p></div>
+      <div class="card"><h3>Personal target</h3><p>Mifflin-St Jeor maths gives you BMR, maintenance calories and a goal-based target.</p></div>
+      <div class="card"><h3>Surplus or deficit</h3><p>A live balance against maintenance tells you where you stand today.</p></div>
+      <div class="card"><h3>Full macros</h3><p>Protein, carbs and fat for every portion, not just calories.</p></div>
+      <div class="card"><h3>Private by default</h3><p>Your profile and log stay in your own browser on this device.</p></div>
+      <div class="card"><h3>Mobile friendly</h3><p>Designed for phones first, so your camera is always at hand.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="tips">
+    <h2 class="sec">Nutrition notes</h2><p class="sub">Small habits that compound.</p>
+    <div class="cards">
+      <div class="card"><h3>Prioritise protein</h3><p>Include a protein source at every meal. It protects muscle during a deficit and builds it in a surplus.</p></div>
+      <div class="card"><h3>Keep the deficit gentle</h3><p>About 300 to 500 kcal below maintenance is sustainable. Crash diets cost muscle and energy.</p></div>
+      <div class="card"><h3>Sleep and water</h3><p>Seven to nine hours of sleep and steady hydration make hunger and training easier to manage.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="stories">
+    <h2 class="sec">Kind words</h2><p class="sub">Sample feedback shown as a layout example.</p>
+    <div class="cards">
+      <div class="card"><q>I finally understand my portions without obsessing over them.</q><p>Ananya, fitness coach</p></div>
+      <div class="card"><q>Logging by photo takes seconds. I actually stick with it.</q><p>Rahul, software engineer</p></div>
+      <div class="card"><q>Clear, calm and no guilt. Exactly what I wanted.</q><p>Meera, marathon runner</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="plans">
+    <h2 class="sec">Plans</h2><p class="sub">Pay with any UPI app. Cancel anytime.</p>
+    <div class="cards">
+      <div class="card"><h3>Free</h3><div class="price">₹0 <small>forever</small></div><ul><li>Daily calorie target</li><li>Photo and manual logging</li><li>27 reference foods</li></ul><a href="#calculator" style="text-decoration:none"><button class="btn alt">Start free</button></a></div>
+      <div class="card pl"><h3>Plus</h3><div class="price">₹149 <small>per month</small></div><ul><li>Everything in Free</li><li>AI food recognition</li><li>Weekly progress reports</li></ul><button class="btn" data-plan="Plus" data-amt="149">Choose Plus</button></div>
+      <div class="card"><h3>Studio</h3><div class="price">₹349 <small>per month</small></div><ul><li>Everything in Plus</li><li>Meal plans</li><li>Coach messaging</li></ul><button class="btn alt" data-plan="Studio" data-amt="349">Choose Studio</button></div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <h2 class="sec">Questions, answered</h2><p class="sub">Quick answers before you start.</p>
+    <details><summary>How accurate are the calorie numbers?</summary><p>They use typical published values per 100 g. Real meals vary with recipe and cooking, so treat results as a close estimate.</p></details>
+    <details><summary>How is my daily target calculated?</summary><p>We use the Mifflin-St Jeor equation for BMR, multiply by your activity level for maintenance, then subtract 500 kcal to lose fat or add 300 kcal to build muscle.</p></details>
+    <details><summary>Is my photo uploaded anywhere?</summary><p>No. In this version the photo stays in your browser. If you connect a recognition service later, the photo is sent only to that service.</p></details>
+    <details><summary>Why does the camera not open?</summary><p>Browsers allow cameras only on secure pages and after you grant permission. You can always use Upload photo instead.</p></details>
+    <details><summary>Can I use this to treat a medical condition?</summary><p>No. This tool is for general guidance. Please speak with a doctor or dietitian for medical needs.</p></details>
+  </section>
+
+  <section class="block cols" id="contact">
+    <div class="cinfo">
+      <h2 class="sec">Contact us</h2><p class="sub">We reply within one working day.</p>
+      <p><b>Email</b>hello@caloriecalculator.example</p>
+      <p><b>Phone</b>+00 000 000 0000</p>
+      <p><b>Hours</b>Monday to Friday, 9:00 to 18:00</p>
+      <p><b>Address</b>Your street, Your city</p>
+    </div>
+    <form class="panel f" id="contactForm"><input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="fgrp"><label for="cn">Your name</label><input id="cn" maxlength="80" required></div>
+      <div class="fgrp"><label for="ce">Email</label><input id="ce" type="email" maxlength="120" required></div>
+      <div class="fgrp"><label for="cs">Topic</label><select id="cs"><option>General question</option><option>Support</option><option>Partnership</option><option>Feedback</option></select></div>
+      <div class="fgrp"><label for="cm">Message</label><textarea id="cm" maxlength="1500" required></textarea></div>
+      <button class="btn" type="submit">Send message</button>
+      <div class="msg" id="cMsg" role="status" style="margin-top:12px"></div>
+    </form>
+  </section>
+
+  <footer>
+    <div class="fgrid">
+      <div><h4>Calorie Calculator</h4><p>Know your numbers. Fuel your strength.</p></div>
+      <div><h4>Explore</h4><a href="#about">About</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#plans">Plans</a></div>
+      <div><h4>Support</h4><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#tips">Nutrition notes</a></div>
+      <div><h4>Follow</h4><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">YouTube</a></div>
+    </div>
+    <div class="news"><input id="nm" type="email" placeholder="Your email for weekly tips" aria-label="Email"><button class="btn" id="nBtn">Subscribe</button></div>
+    <div class="msg" id="nMsg" role="status"></div>
+    <q>The rise of masculine men and feminine women in an unconventional modern world.</q>
+    <small>Calorie values are estimates for guidance, not medical advice. © 2026 Calorie Calculator. Privacy · Terms</small>
+  </footer>
+</div>
+
+<div class="modal hidden" id="payModal" role="dialog" aria-modal="true" aria-labelledby="pt">
+  <div class="mbox">
+    <button class="x" id="payX" aria-label="Close">×</button>
+    <h3 id="pt">Plus plan</h3>
+    <p class="sub" id="pa" style="margin-bottom:0">₹149 per month</p>
+    <div id="qr" aria-label="UPI QR code"></div>
+    <a class="btn" id="upiLink" href="#" style="display:block;text-align:center;text-decoration:none">Open my UPI app</a>
+    <div class="upi" style="margin-top:14px"><span id="upiId"></span><button id="copyUpi">Copy</button></div>
+    <p style="font-size:.85rem;color:var(--mute);margin-bottom:14px">Scan with any UPI app, or tap the button on your phone. After paying, enter the details below so we can activate your plan.</p>
+    <form id="payForm"><input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="fgrp"><label for="pn">Your name</label><input id="pn" maxlength="80" required></div>
+      <div class="fgrp"><label for="pe">Email</label><input id="pe" type="email" maxlength="120" required></div>
+      <div class="fgrp"><label for="pu">UPI transaction ID (12 digits)</label><input id="pu" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" autocomplete="off" required></div>
+      <button class="btn" type="submit" style="width:100%">I have paid</button>
+      <div class="msg" id="payMsg" role="status" style="margin-top:10px"></div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
